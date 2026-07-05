@@ -1,0 +1,230 @@
+# ==========================================
+# IslandTodo - iOS/SwiftUI Xcode 项目 .gitignore
+# 项目类型：iOS 应用 (SwiftUI + Xcode)
+# ==========================================
+
+
+# ========== 1. 操作系统生成的文件 ==========
+
+.DS_Store
+# macOS 系统生成的目录元数据文件，与代码无关，每个目录下都会生成
+
+.AppleDouble
+# macOS 资源分支文件，存储文件元数据
+
+.LSOverride
+# macOS 用于覆盖 Finder 显示的元数据文件
+
+# Windows 系统文件（团队协作中可能遇到）
+Thumbs.db
+# Windows 资源管理器生成的缩略图缓存文件
+
+ehthumbs.db
+ehthumbs_vista.db
+# Windows 媒体缩略图缓存文件
+
+Desktop.ini
+# Windows 文件夹显示配置文件
+
+$RECYCLE.BIN/
+# Windows 回收站目录
+
+
+# ========== 2. 编辑器 / IDE 配置文件 ==========
+
+# --- Xcode 特定 ---
+# Xcode 用户特定数据（用户偏好、窗口位置、断点、个人 Scheme 顺序等）
+xcuserdata/
+# 包含 xcuserdatad/ 目录，其中是用户个人设置，与项目代码无关，不应提交
+
+*.xcuserstate
+# Xcode 用户状态文件（光标位置、折叠状态等）
+
+*.xcscmblueprint
+# Xcode 源代码管理蓝图文件（较新版本 Xcode 自动生成的元数据）
+
+# Xcode 旧版本可能生成的临时文件
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+# 这些是旧版 Xcode 项目的用户特定配置文件
+
+# --- 其他常见编辑器 ---
+.idea/
+# JetBrains 系列 IDE（如 AppCode）生成的项目配置目录
+
+.vscode/
+# Visual Studio Code 项目配置目录
+
+*.swp
+*.swo
+*~
+# Vim 编辑器生成的交换文件和备份文件
+
+
+# ========== 3. 依赖管理目录 ==========
+
+# Swift Package Manager (SPM)
+.build/
+# SwiftPM 构建输出目录，包含下载的依赖和编译产物
+
+.swiftpm/
+# SwiftPM 缓存目录（Xcode 11+ 自动管理）
+
+Packages/
+# SwiftPM 旧版本下载的依赖包存储目录
+
+# CocoaPods（如未来引入）
+Pods/
+# CocoaPods 下载的第三方库目录
+
+Podfile.lock
+# Podfile.lock 通常需要提交以锁定依赖版本，此处注释保留
+# 如果项目使用 CocoaPods，建议提交 Podfile.lock，取消下一行注释
+# !Podfile.lock
+
+# Carthage（如未来引入）
+Carthage/
+# Carthage 构建的框架目录
+
+*.xcworkspace
+# 如果使用 CocoaPods 会生成 .xcworkspace，原始单项目不需要此文件
+# 注：当前项目已有 project.xcworkspace/，此规则不匹配它
+
+
+# ========== 4. 构建 / 编译输出目录 ==========
+
+build/
+# Xcode 构建输出目录（如果自定义了构建位置）
+
+DerivedData/
+# Xcode 派生数据目录（编译产物、索引、缓存等）
+
+*.build/
+# 通用构建目录
+
+# 编译产物
+*.o
+*.ko
+*.obj
+*.elf
+# 目标文件（编译中间产物）
+
+*.bin
+*.exe
+*.dll
+*.dylib
+*.so
+# 可执行文件和动态/静态库文件
+
+# Xcode 编译过程中生成的临时文件
+*.ipa
+*.xcarchive
+# iOS 应用归档文件（打包产物，非常大，不应提交）
+
+*.dSYM/
+# 调试符号文件（dSYM），包含调试信息，属于构建产物
+
+*.dylib
+# 动态库文件
+
+
+# ========== 5. 环境配置文件 ==========
+
+# 通用环境变量文件（如果项目后续引入后端或脚本）
+.env
+.env.local
+.env.*.local
+# 可能包含敏感信息（API Key、证书密码等）
+
+# iOS 证书相关（如未来使用脚本管理）
+*.mobileprovision
+*.cer
+*.p12
+*.pem
+# 证书和配置文件，包含敏感信息，不应提交到公开仓库
+
+
+# ========== 6. 日志文件 ==========
+
+*.log
+# 所有 .log 后缀的日志文件
+
+logs/
+# 日志文件目录
+
+# Xcode 特定日志
+*.xccheckout
+*.xcactivitylog
+# Xcode 活动日志文件
+
+# Crashlytics / Firebase 崩溃报告（如未来集成）
+crashlytics-build.properties
+
+
+# ========== 7. 缓存文件 ==========
+
+*.tmp
+*.temp
+*.bak
+# 临时文件和备份文件
+
+# Xcode 缓存
+*.xcscmblueprint
+# Xcode 源码管理蓝图缓存
+
+# SwiftPM 缓存
+.swiftpm/
+# Swift 包管理器缓存
+
+# 通用缓存目录
+.cache/
+*.cache
+
+# Xcode 预览缓存（SwiftUI #Preview 生成的临时数据）
+*.xcpreviewcache/
+
+
+# ========== 8. 测试相关文件 ==========
+
+# 代码覆盖率报告（如未来添加测试目标）
+*.xccovreport
+*.xccovarchive
+coverage/
+# Xcode 代码覆盖率报告
+
+# 测试输出
+*.testoutput
+*.result
+# 测试运行输出文件
+
+# 性能测试基线文件（通常不需要提交）
+*.xcbaseline
+# Xcode 性能测试基线文件
+
+
+# ========== 9. 其他 ==========
+
+# Xcode 项目的临时文件
+*.hmap
+# 头文件映射文件，编译过程中生成
+
+*.plist
+# 注意：此规则过于宽泛，已注释。Info.plist 等文件需要提交
+# 如确实需要排除特定 plist，使用更精确的路径
+
+# 文档构建输出（如使用 Jazzy 等）
+docs/swift_output/
+
+# Firebase / Crashlytics（如未来集成）
+GoogleService-Info.plist.bak
+# 配置文件备份
+
+
+# ========== 10. Trae IDE 规则 ==========
+# 注：.trae/ 目录包含项目规则（如 git-commit-message.md），通常需要提交
+# 此处不排除 .trae/ 目录
+# 但我我希望排除 .trae/ 目录
+.trae/
+
