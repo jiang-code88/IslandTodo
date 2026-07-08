@@ -1,6 +1,6 @@
 # IslandTodo：Xcode 工程搭建操作指南
 
-> 配套文档：`doc/灵动岛待办事项应用-详细设计文档.md` 第 3 章
+> 配套文档：`design/docs/灵动岛待办事项应用-详细设计文档.md` 第 3 章
 > 使用场景：代码在 Windows 上通过 AI Agent 编写，本指南中的步骤**必须在 macOS + Xcode 上手动操作**（新建 Target、勾选 Capability 等无法通过纯文本编辑完成，也不应该靠手改 `project.pbxproj` 来做，风险太高）。
 > 前置条件：macOS 已安装 Xcode 26.5（或匹配版本），Xcode 已登录可用的 Apple ID，本仓库已 `git pull` 到最新。
 

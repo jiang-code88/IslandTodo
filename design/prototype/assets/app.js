@@ -1,5 +1,10 @@
 // IslandTodo HTML 原型 - 通用交互脚本（纯前端演示，不涉及真实数据持久化）
 
+// 检测是否在 iframe 中（画廊预览模式），隐藏返回链接并修正布局
+if (window.self !== window.top) {
+  document.body.classList.add("embedded");
+}
+
 document.addEventListener("click", (event) => {
   const checkbox = event.target.closest(".checkbox");
   if (checkbox) {
@@ -56,6 +61,13 @@ document.addEventListener("click", (event) => {
   const pin = event.target.closest(".pin-icon");
   if (pin) {
     pin.style.color = pin.style.color === "var(--accent)" ? "" : "var(--accent)";
+    return;
+  }
+
+  // 点击任务卡片（非 checkbox / pin 区域）跳转到任务详情
+  const taskCard = event.target.closest(".task-card");
+  if (taskCard) {
+    location.href = "task-detail.html";
     return;
   }
 });
