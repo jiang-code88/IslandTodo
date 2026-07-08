@@ -1,0 +1,26 @@
+---
+description: IslandTodo 项目 Swift 编码风格规范
+globs: **/*.swift
+alwaysApply: false
+---
+
+# Swift 编码风格（对齐详细设计文档 §1.4）
+
+- 类型名 `UpperCamelCase`，方法/属性/变量 `lowerCamelCase`；魔法数字/字符串一律进 `AppConstants`，禁止散落硬编码（App Group ID、深链 scheme、阈值等）。
+- 并发默认 `MainActor` 隔离（工程已开启 `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`）；跨进程/后台代码（Intent、快照读写）显式标注 `Sendable`，不要假设主线程。
+- 跨进程共享的类型（模型、DTO、快照、Intent、常量）只能定义在 `IslandTodoKit` 里，禁止在主 App 或 Widget Extension 里各自重复定义一份。
+- 目录组织：`Feature/子目录`，一个视图一个文件，View 与其 Store/ViewModel 同目录（如 `TaskList/TaskListView.swift` + `TaskList/TaskListStore.swift`）。
+- SwiftData `@Model` 属性避免用 `enum` 直接存储（谓词/排序支持较弱），改用 `xxxRaw: Int` 落库 + 计算属性暴露枚举，参考 `TodoItem.priority`。
+- 所有写操作（增删改、完成状态切换）只能经过 `TodoRepository` / `ToggleTaskDoneIntent`，禁止在 View 或其他地方直接操作 `ModelContext`，也禁止绕开 `SnapshotStore` 直接读写共享容器文件。
+- 禁止把 `@Model` 对象直接传给 Widget/Live Activity 或跨进程 API，一律先转换成 `Codable` 的 DTO/快照结构（`TaskDTO`、`TodoSnapshot`）。
+- 中文注释/文案使用 UTF-8（无 BOM），文案统一走 `Localizable.xcstrings`，不要在代码里内联中文字符串常量。
+
+```swift
+// ❌ 差：在 View 里直接改 ModelContext，且用魔法字符串
+context.delete(item)
+UserDefaults(suiteName: "group.com.jrk.IslandTodo")?.set(...)
+
+// ✅ 好：统一走 Repository / AppConstants
+repository.deleteTasks([item])
+UserDefaults(suiteName: AppConstants.appGroupID)?.set(...)
+```

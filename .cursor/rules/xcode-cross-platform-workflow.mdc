@@ -1,0 +1,17 @@
+---
+description: Windows 上用 AI Agent 写代码、macOS 用 Xcode 编译真机调试的跨机协作规则
+alwaysApply: true
+---
+
+# 跨机协作规则（Windows 编码 → Git → macOS Xcode 编译真机）
+
+本仓库的开发模式是：在 Windows 上通过 AI Agent 编写/修改代码 → 提交到 git → 在 macOS 上用 Xcode 拉取、编译、真机调试。因此：
+
+- **本机（Windows）无法运行 `xcodebuild`/Xcode/模拟器/真机**，不要声称"已编译通过"或"已验证运行"，只能做到语法/逻辑层面的静态检查。每次改动后，在回复中明确告知用户"需要在 macOS 打开 Xcode 编译验证"，并列出这次改动涉及的 Target，方便用户针对性验证。
+- **禁止手工编辑 `project.pbxproj` 来新建 Target、修改 Build Phases/Build Settings、添加 Capability**（如新增 Widget Extension Target、开启 App Groups/Live Activities）。这些必须在 macOS 上通过 Xcode 的 GUI（File > New > Target、Signing & Capabilities 面板）完成，因为缺少 Xcode 校验，盲改 `pbxproj` 极易造成项目损坏且无法在本机验证。这类需求应输出一份"Xcode 操作步骤指南"交给用户在 macOS 上执行，而不是直接改 `pbxproj`。
+- **主 App Target（`IslandTodo/` 目录）使用 Xcode 16+ 的 `PBXFileSystemSynchronizedRootGroup`**：往 `IslandTodo/` 目录下新增/删除 `.swift` 文件会被 Xcode 自动同步进 Target，**不需要**也不要去 `pbxproj` 里手写文件引用。
+- **本地 SPM 包（`IslandTodoKit/`）新增源文件同理**：只要文件放进 `Sources/IslandTodoKit/` 对应子目录，Swift Package Manager 会自动识别，不需要改 `Package.swift`（除非新增 target/依赖/资源规则）。
+- Widget Extension Target 一旦在 macOS 上被创建，其源码目录通常也是同步组，之后可以放心在 Windows 侧继续往该目录加文件。
+- 涉及 Xcode 项目结构变更（新建 Target、勾选 Capability、改签名配置）时，先完成"如何操作"的指导文档/清单，明确让用户在 macOS 上手动执行，agent 不代替执行。
+- 文件编码统一 UTF-8（无 BOM），换行统一 LF（已通过 `.gitattributes` 约束），避免 macOS 侧 Xcode 打开时出现整文件 diff。
+- 每次涉及多个 Target 的改动，提交信息/回复中按 Target 分别说明改了什么，方便用户在 macOS 上定位到具体 Scheme 编译验证（例如"仅改了 `IslandTodoKit`，主 App 需要 Clean Build 一次"）。

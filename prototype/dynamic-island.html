@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵动岛待办 · 灵动岛展开态</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="back-link" href="index.html">← 返回原型列表</a>
+<div class="phone">
+  <div class="screen" style="background:#000;">
+    <div class="wallpaper"></div>
+
+    <div class="status-bar dark" style="position:relative;z-index:70;">
+      <span>09:41</span>
+      <span class="status-icons">📶 📡 🔋</span>
+    </div>
+
+    <div class="island-expanded">
+      <div class="island-camera"></div>
+      <div class="island-header">今日待办 · 未完成 3 / 已完成 5</div>
+
+      <div class="island-row">
+        <div class="checkbox"></div>
+        <span class="task-title" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">与产品团队同步新功能需求和排期...</span>
+        <span class="tag-dot" style="background: var(--tag-orange)"></span>
+      </div>
+      <div class="island-row">
+        <div class="checkbox"></div>
+        <span class="task-title" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">准备季度运营数据报告并发送给团队...</span>
+        <span class="tag-dot" style="background: var(--tag-blue)"></span>
+      </div>
+      <div class="island-row">
+        <div class="checkbox"></div>
+        <span class="task-title" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">预订下周出差机票和酒店，整理行程...</span>
+        <span class="tag-dot" style="background: var(--tag-green)"></span>
+      </div>
+
+      <button class="island-open-btn" onclick="location.href='tasklist.html'">打开 App</button>
+    </div>
+
+    <div style="position:absolute;bottom:60px;left:0;right:0;text-align:center;color:rgba(255,255,255,0.55);font-size:12px;z-index:70;">
+      灵动岛紧凑态（左侧图标 · 右侧未完成数量徽标）与展开态（长按/点击后）示意
+    </div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

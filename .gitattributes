@@ -1,0 +1,23 @@
+# 跨平台协作：Windows 上编码，macOS 上用 Xcode 编译真机调试。
+# 统一换行符与编码，避免 Xcode 因 CRLF/BOM 报"文件已被外部修改"或 pbxproj 冲突。
+
+* text=auto eol=lf
+
+*.swift text eol=lf
+*.h text eol=lf
+*.m text eol=lf
+*.plist text eol=lf
+*.entitlements text eol=lf
+*.xcconfig text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+
+# project.pbxproj 是 Xcode 生成的结构化文本，强制 LF + 定制 diff 减少无意义冲突
+*.pbxproj text eol=lf -diff merge=union
+
+# 图片与二进制资源不做换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.icns binary
+*.pdf binary

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵动岛待办 · 新建任务</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="back-link" href="index.html">← 返回原型列表</a>
+<div class="phone">
+  <div class="screen">
+    <div class="dynamic-island"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons">📶 📡 🔋</span>
+    </div>
+
+    <div class="nav-bar">
+      <button class="nav-action secondary" onclick="location.href='tasklist.html'">取消</button>
+      <span class="nav-title">新建任务</span>
+      <button class="nav-action" onclick="location.href='tasklist.html'">保存</button>
+    </div>
+
+    <div class="scroll-area">
+      <div class="form-section">
+        <div class="form-row title-row">
+          <input type="text" placeholder="任务标题" value="">
+          <span class="required-star">*</span>
+        </div>
+        <div class="form-row">
+          <textarea placeholder="添加备注内容..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-row">
+          <label>标签</label>
+          <span style="display:flex;align-items:center;gap:6px;color:var(--text-secondary)">
+            <span class="tag-dot" style="background: var(--tag-blue)"></span> 工作
+            <span class="chevron-right">›</span>
+          </span>
+        </div>
+        <div class="form-row">
+          <label>截止时间</label>
+          <span style="color:var(--text-secondary)">2026年7月10日 <span class="chevron-right">›</span></span>
+        </div>
+        <div class="form-row">
+          <label>优先级</label>
+          <div class="priority-pills">
+            <span class="priority-pill active" data-level="high">高</span>
+            <span class="priority-pill" data-level="medium">中</span>
+            <span class="priority-pill" data-level="low">低</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>置顶</label>
+          <div class="switch on"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

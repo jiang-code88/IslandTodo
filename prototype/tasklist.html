@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵动岛待办 · 任务列表</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="back-link" href="index.html">← 返回原型列表</a>
+<div class="phone">
+  <div class="screen">
+    <div class="dynamic-island"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons">📶 📡 🔋</span>
+    </div>
+
+    <div class="big-title">灵动岛待办</div>
+
+    <div class="segmented">
+      <button data-target="all" class="active">全部</button>
+      <button data-target="pending">未完成</button>
+      <button data-target="done">已完成</button>
+    </div>
+
+    <div class="scroll-area">
+      <div data-section="pending">
+        <div class="section-header">
+          <span>未完成 3</span>
+          <span class="chevron">▾</span>
+        </div>
+
+        <div class="task-card">
+          <div class="checkbox"></div>
+          <div class="task-body">
+            <div class="task-title-row">
+              <span class="task-title">完成产品原型设计</span>
+              <span class="tag-dot" style="background: var(--tag-orange)"></span>
+              <span class="priority-flag">🚩</span>
+              <span class="pin-icon">📌</span>
+            </div>
+            <div class="task-desc">设计首页、详情页和设置页的高保真原型...</div>
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div class="checkbox"></div>
+          <div class="task-body">
+            <div class="task-title-row">
+              <span class="task-title">准备周会汇报材料</span>
+              <span class="tag-dot" style="background: var(--tag-blue)"></span>
+              <span class="priority-flag">🚩</span>
+            </div>
+            <div class="task-desc">整理本周项目进展和下周计划，制作演示文...</div>
+          </div>
+        </div>
+
+        <div class="task-card">
+          <div class="checkbox"></div>
+          <div class="task-body">
+            <div class="task-title-row">
+              <span class="task-title">阅读《影响力》前五章</span>
+              <span class="tag-dot" style="background: var(--tag-green)"></span>
+            </div>
+            <div class="task-desc">理解书中核心概念，并做读书笔记...</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-section="done">
+        <div class="section-header">
+          <span>已完成 5</span>
+          <span class="chevron">▾</span>
+        </div>
+
+        <div class="task-card done">
+          <div class="checkbox checked">✓</div>
+          <div class="task-body">
+            <div class="task-title-row">
+              <span class="task-title">提交上周的费用报销单</span>
+              <span class="tag-dot" style="background: var(--tag-purple)"></span>
+            </div>
+            <div class="task-desc">财务系统在线提交，附上发票扫描件...</div>
+          </div>
+        </div>
+
+        <div class="task-card done">
+          <div class="checkbox checked">✓</div>
+          <div class="task-body">
+            <div class="task-title-row">
+              <span class="task-title">回复客户的邮件咨询</span>
+              <span class="tag-dot" style="background: var(--tag-blue)"></span>
+            </div>
+            <div class="task-desc">已在昨天下午回复并同步给团队...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="fab" onclick="location.href='task-edit.html'">＋</button>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

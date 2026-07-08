@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵动岛待办 · 标签管理</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="back-link" href="index.html">← 返回原型列表</a>
+<div class="phone">
+  <div class="screen">
+    <div class="dynamic-island"></div>
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="status-icons">📶 📡 🔋</span>
+    </div>
+
+    <div class="nav-bar">
+      <button class="nav-action secondary" onclick="location.href='tasklist.html'">关闭</button>
+      <span class="nav-title">标签管理</span>
+      <button class="nav-action">＋</button>
+    </div>
+
+    <div class="scroll-area">
+      <div class="form-section">
+        <div class="form-row"><label style="display:flex;align-items:center;gap:8px"><span class="tag-dot" style="background: var(--tag-orange)"></span>产品设计</label><span class="chevron-right">›</span></div>
+        <div class="form-row"><label style="display:flex;align-items:center;gap:8px"><span class="tag-dot" style="background: var(--tag-blue)"></span>工作</label><span class="chevron-right">›</span></div>
+        <div class="form-row"><label style="display:flex;align-items:center;gap:8px"><span class="tag-dot" style="background: var(--tag-green)"></span>阅读</label><span class="chevron-right">›</span></div>
+        <div class="form-row"><label style="display:flex;align-items:center;gap:8px"><span class="tag-dot" style="background: var(--tag-purple)"></span>财务</label><span class="chevron-right">›</span></div>
+      </div>
+
+      <p style="text-align:center;color:var(--text-secondary);font-size:12px;margin-top:16px;">向左滑动列表项可删除标签（原型演示未接入手势）</p>
+    </div>
+  </div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
